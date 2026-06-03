@@ -1,0 +1,4 @@
+notebooks/data/*.csv
+notebooks/fraud.db
+notebooks/models/
+notebooks/src/__pycache__/

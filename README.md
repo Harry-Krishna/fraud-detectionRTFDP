@@ -405,6 +405,4 @@ Data Engineer & Analyst — Ipswich, UK
 
 ## License
 
-MIT — see [LICENSE](LICENSE) for details.
-
 *Dataset: Sparkov Credit Card Transactions Fraud Detection, Kaggle (kartik2112/fraud-detection). Synthetic data — no real card numbers or personal information.*

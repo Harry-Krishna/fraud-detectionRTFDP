@@ -6,7 +6,6 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4-orange?style=flat-square&logo=scikit-learn)
 ![AWS Lambda](https://img.shields.io/badge/AWS-Lambda-FF9900?style=flat-square&logo=amazon-aws)
 ![S3](https://img.shields.io/badge/AWS-S3-569A31?style=flat-square&logo=amazon-s3)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
 ---
 

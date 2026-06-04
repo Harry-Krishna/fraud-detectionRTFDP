@@ -1,4 +1,4 @@
-# Real-Time Fraud Detection Pipeline
+<img width="253" height="150" alt="project1_architecture" src="https://github.com/user-attachments/assets/70da0b82-91c0-4324-bd23-2c906dd7485f" /># Real-Time Fraud Detection Pipeline
 
 > Event-driven transaction scoring with behavioural feature engineering, threshold-optimised logistic regression, and serverless AWS deployment.
 
@@ -24,7 +24,88 @@
 
 ## Architecture
 
-![Pipeline architecture](docs/project1_architecture.svg)
+![Uploading pr<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" font-family="'Courier New', monospace">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="580" fill="#FAF9F6"/>
+
+  <!-- Title -->
+  <text x="490" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#222222">Real-Time Fraud Detection Pipeline</text>
+  <text x="490" y="68" text-anchor="middle" font-size="13" fill="#707070">Python · scikit-learn · AWS Lambda · S3</text>
+
+  <!-- ===== Lane A: training ===== -->
+  <text x="35" y="118" font-family="Georgia, serif" font-style="italic" font-size="15" fill="#707070">Offline — model training</text>
+
+  <!-- boxes y=130 h=78 center=169 -->
+  <rect x="35"  y="130" width="185" height="78" rx="8" fill="#ECEFF1" stroke="#5B7787" stroke-width="1.4"/>
+  <text x="127" y="166" text-anchor="middle" font-size="14" fill="#222222">fraudTrain.csv</text>
+  <text x="127" y="186" text-anchor="middle" font-size="11" fill="#707070">labelled transactions</text>
+
+  <rect x="275" y="130" width="185" height="78" rx="8" fill="#FBEEDB" stroke="#B47A1C" stroke-width="1.4"/>
+  <text x="367" y="160" text-anchor="middle" font-size="14" fill="#222222">Feature</text>
+  <text x="367" y="178" text-anchor="middle" font-size="14" fill="#222222">Engineering</text>
+  <text x="367" y="196" text-anchor="middle" font-size="10" fill="#707070">velocity · z-score · distance</text>
+
+  <rect x="515" y="130" width="185" height="78" rx="8" fill="#FBEEDB" stroke="#B47A1C" stroke-width="1.4"/>
+  <text x="607" y="166" text-anchor="middle" font-size="14" fill="#222222">Logistic Regression</text>
+  <text x="607" y="186" text-anchor="middle" font-size="10" fill="#707070">class_weight=balanced</text>
+
+  <rect x="755" y="130" width="185" height="78" rx="8" fill="#E6F1E6" stroke="#4F7C4F" stroke-width="1.4"/>
+  <text x="847" y="166" text-anchor="middle" font-size="13" fill="#222222">fraud_model.joblib</text>
+  <text x="847" y="186" text-anchor="middle" font-size="11" fill="#707070">saved artifact</text>
+
+  <line x1="220" y1="169" x2="273" y2="169" stroke="#555555" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="460" y1="169" x2="513" y2="169" stroke="#555555" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="700" y1="169" x2="753" y2="169" stroke="#555555" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- ===== Lane B: serving ===== -->
+  <text x="35" y="338" font-family="Georgia, serif" font-style="italic" font-size="15" fill="#707070">Online — serving on AWS</text>
+
+  <!-- boxes y=350 h=78 center=389 -->
+  <rect x="35"  y="350" width="185" height="78" rx="8" fill="#ECEFF1" stroke="#5B7787" stroke-width="1.4"/>
+  <text x="127" y="386" text-anchor="middle" font-size="13" fill="#222222">new_transactions.csv</text>
+  <text x="127" y="406" text-anchor="middle" font-size="11" fill="#707070">incoming batch / stream</text>
+
+  <rect x="275" y="350" width="185" height="78" rx="8" fill="#E3EDF6" stroke="#3C6E9F" stroke-width="1.4"/>
+  <text x="367" y="386" text-anchor="middle" font-size="14" fill="#222222">Amazon S3</text>
+  <text x="367" y="406" text-anchor="middle" font-size="11" fill="#707070">incoming/</text>
+
+  <rect x="515" y="350" width="185" height="78" rx="8" fill="#FBEEDB" stroke="#B47A1C" stroke-width="1.4"/>
+  <text x="607" y="386" text-anchor="middle" font-size="14" fill="#222222">AWS Lambda</text>
+  <text x="607" y="406" text-anchor="middle" font-size="10" fill="#707070">container image · score</text>
+
+  <rect x="755" y="350" width="185" height="78" rx="8" fill="#E3EDF6" stroke="#3C6E9F" stroke-width="1.4"/>
+  <text x="847" y="386" text-anchor="middle" font-size="14" fill="#222222">Amazon S3</text>
+  <text x="847" y="406" text-anchor="middle" font-size="11" fill="#707070">scored/</text>
+
+  <line x1="220" y1="389" x2="273" y2="389" stroke="#555555" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="460" y1="389" x2="513" y2="389" stroke="#555555" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="487" y="378" text-anchor="middle" font-size="9" fill="#707070">S3 event</text>
+  <line x1="700" y1="389" x2="753" y2="389" stroke="#555555" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- bridge: model artifact -> lambda -->
+  <line x1="847" y1="208" x2="640" y2="348" stroke="#4F7C4F" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="770" y="285" text-anchor="middle" font-size="11" fill="#4F7C4F">loaded into Lambda</text>
+
+  <!-- footnote -->
+  <text x="490" y="492" text-anchor="middle" font-size="11" fill="#707070">Local replay of fraudTest.csv writes results to SQLite (fraud.db) and logs per-record scoring latency.</text>
+
+  <!-- legend -->
+  <rect x="300" y="520" width="14" height="14" rx="3" fill="#ECEFF1" stroke="#5B7787"/>
+  <text x="320" y="531" font-size="11" fill="#707070">data</text>
+  <rect x="380" y="520" width="14" height="14" rx="3" fill="#E3EDF6" stroke="#3C6E9F"/>
+  <text x="400" y="531" font-size="11" fill="#707070">storage</text>
+  <rect x="470" y="520" width="14" height="14" rx="3" fill="#FBEEDB" stroke="#B47A1C"/>
+  <text x="490" y="531" font-size="11" fill="#707070">compute</text>
+  <rect x="560" y="520" width="14" height="14" rx="3" fill="#E6F1E6" stroke="#4F7C4F"/>
+  <text x="580" y="531" font-size="11" fill="#707070">model</text>
+</svg>
+oject1_architecture.svg…]()
+
 
 Two distinct phases share the same feature engineering logic:
 
